@@ -1,0 +1,2336 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Дело № 7: Отравление в лагере «Лесная поляна»</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Manrope:wght@400;500;600;700;800&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  
+  :root {
+    --paper: #f4ecd8;
+    --paper-dark: #e8dcc0;
+    --paper-aged: #d9c9a3;
+    --ink: #2c2416;
+    --ink-soft: #4a3d2a;
+    --forest: #3d5a3a;
+    --forest-dark: #2a3f28;
+    --moss: #6b7d4a;
+    --danger: #8b2c2c;
+    --danger-soft: #a84040;
+    --stamp-red: #9c2e2e;
+    --stamp-green: #2d6b3d;
+    --gold: #b08d3a;
+    --shadow: rgba(44, 36, 22, 0.25);
+  }
+  
+  body {
+    font-family: 'Manrope', sans-serif;
+    background: 
+      radial-gradient(ellipse at top, #4a3d2a 0%, #2c2416 50%, #1a140c 100%);
+    min-height: 100vh;
+    color: var(--ink);
+    padding: 20px;
+    overflow-x: hidden;
+  }
+  
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: 
+      repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px);
+    pointer-events: none;
+    z-index: 1;
+  }
+  
+  .app {
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+  }
+  
+  /* ===== СТАРТОВЫЙ ЭКРАН ===== */
+  .start-screen {
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  
+  .case-folder {
+    background: var(--paper);
+    background-image: 
+      radial-gradient(circle at 20% 30%, rgba(139, 110, 60, 0.15) 0%, transparent 50%),
+      radial-gradient(circle at 80% 70%, rgba(139, 110, 60, 0.1) 0%, transparent 50%);
+    padding: 50px 60px;
+    border-radius: 4px;
+    box-shadow: 
+      0 20px 60px rgba(0,0,0,0.5),
+      0 0 0 1px rgba(139, 110, 60, 0.3),
+      inset 0 0 80px rgba(139, 110, 60, 0.1);
+    max-width: 700px;
+    width: 100%;
+    position: relative;
+    transform: rotate(-0.5deg);
+  }
+  
+  .case-folder::before {
+    content: '';
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    width: 80px;
+    height: 80px;
+    border: 3px solid var(--stamp-red);
+    border-radius: 50%;
+    opacity: 0.6;
+    transform: rotate(15deg);
+  }
+  
+  .case-folder::after {
+    content: 'СЕКРЕТНО';
+    position: absolute;
+    top: 40px;
+    right: 25px;
+    font-family: 'Special Elite', monospace;
+    color: var(--stamp-red);
+    font-size: 14px;
+    letter-spacing: 3px;
+    transform: rotate(15deg);
+    opacity: 0.7;
+  }
+  
+  .case-number {
+    font-family: 'Special Elite', monospace;
+    color: var(--stamp-red);
+    font-size: 14px;
+    letter-spacing: 4px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid var(--ink-soft);
+    padding-bottom: 8px;
+  }
+  
+  .case-title {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.2;
+    margin-bottom: 25px;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 15px;
+  }
+  
+  .case-subtitle {
+    font-family: 'Libre Baskerville', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: var(--ink-soft);
+    margin-bottom: 30px;
+  }
+  
+  .case-brief {
+    background: var(--paper-dark);
+    border-left: 4px solid var(--stamp-red);
+    padding: 20px 25px;
+    margin-bottom: 30px;
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--ink);
+  }
+  
+  .case-brief strong {
+    color: var(--danger);
+    font-family: 'Libre Baskerville', serif;
+  }
+  
+  .case-meta {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-bottom: 30px;
+    font-size: 14px;
+  }
+  
+  .meta-item {
+    border-bottom: 1px dashed var(--ink-soft);
+    padding-bottom: 5px;
+  }
+  
+  .meta-label {
+    font-family: 'Special Elite', monospace;
+    color: var(--ink-soft);
+    font-size: 12px;
+    letter-spacing: 1px;
+  }
+  
+  .meta-value {
+    font-weight: 600;
+    color: var(--ink);
+    margin-top: 3px;
+  }
+  
+  .btn-start {
+    display: block;
+    width: 100%;
+    background: var(--forest-dark);
+    color: var(--paper);
+    border: none;
+    padding: 18px 30px;
+    font-family: 'Libre Baskerville', serif;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.3s;
+    box-shadow: 0 4px 0 #1a2818, 0 6px 20px rgba(0,0,0,0.3);
+    text-transform: uppercase;
+  }
+  
+  .btn-start:hover {
+    background: var(--forest);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 #1a2818, 0 8px 25px rgba(0,0,0,0.4);
+  }
+  
+  .btn-start:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #1a2818, 0 3px 10px rgba(0,0,0,0.3);
+  }
+  
+  /* ===== ЭКРАН РАССЛЕДОВАНИЯ ===== */
+  .investigation-screen {
+    display: none;
+  }
+  
+  .investigation-screen.active {
+    display: block;
+  }
+  
+  .case-header {
+    background: var(--paper);
+    padding: 20px 30px;
+    margin-bottom: 25px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+    border-left: 6px solid var(--stamp-red);
+    position: relative;
+  }
+  
+  .case-header h1 {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 24px;
+    color: var(--ink);
+    margin-bottom: 5px;
+  }
+  
+  .case-header .case-id {
+    font-family: 'Special Elite', monospace;
+    color: var(--stamp-red);
+    font-size: 13px;
+    letter-spacing: 2px;
+  }
+  
+  .progress-bar {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid var(--paper-aged);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+  }
+  
+  .progress-text {
+    font-family: 'Special Elite', monospace;
+    color: var(--ink-soft);
+  }
+  
+  .progress-count {
+    font-weight: 700;
+    color: var(--forest-dark);
+    font-size: 16px;
+  }
+  
+  /* ===== ДОСКА РАССЛЕДОВАНИЯ ===== */
+  .board {
+    background: 
+      linear-gradient(135deg, #5a4a30 0%, #4a3d25 100%);
+    padding: 30px;
+    border-radius: 4px;
+    box-shadow: 
+      0 15px 50px rgba(0,0,0,0.5),
+      inset 0 0 60px rgba(0,0,0,0.3);
+    margin-bottom: 25px;
+    position: relative;
+  }
+  
+  .board::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: 
+      repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(0,0,0,0.05) 10px, rgba(0,0,0,0.05) 11px);
+    pointer-events: none;
+    border-radius: 4px;
+  }
+  
+  .board-title {
+    font-family: 'Special Elite', monospace;
+    color: var(--paper);
+    font-size: 14px;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+    text-align: center;
+    text-transform: uppercase;
+    opacity: 0.8;
+  }
+  
+  .board-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+  }
+  
+  .board-card {
+    background: var(--paper);
+    padding: 18px;
+    border-radius: 2px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+    min-height: 140px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  
+  .board-card:hover {
+    transform: translateY(-4px) rotate(0.5deg);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+  }
+  
+  .board-card:nth-child(1) { transform: rotate(-1deg); }
+  .board-card:nth-child(2) { transform: rotate(0.5deg); }
+  .board-card:nth-child(3) { transform: rotate(-0.5deg); }
+  .board-card:nth-child(4) { transform: rotate(1deg); }
+  .board-card:nth-child(5) { transform: rotate(-0.8deg); }
+  
+  .board-card:hover {
+    transform: translateY(-4px) rotate(0deg) !important;
+  }
+  
+  .board-card::before {
+    content: '';
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20px;
+    height: 20px;
+    background: var(--stamp-red);
+    border-radius: 50%;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+  }
+  
+  .card-icon {
+    font-size: 32px;
+    margin-bottom: 10px;
+  }
+  
+  .card-title {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 5px;
+  }
+  
+  .card-desc {
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+  }
+  
+  .card-status {
+    margin-top: 10px;
+    padding: 4px 8px;
+    font-family: 'Special Elite', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-align: center;
+    border-radius: 2px;
+  }
+  
+  .status-locked {
+    background: var(--paper-aged);
+    color: var(--ink-soft);
+  }
+  
+  .status-available {
+    background: var(--forest);
+    color: var(--paper);
+  }
+  
+  .status-studied {
+    background: var(--stamp-green);
+    color: var(--paper);
+  }
+  
+  /* ===== МОДАЛЬНЫЕ ОКНА ===== */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(26, 20, 12, 0.85);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 20px;
+    overflow-y: auto;
+  }
+  
+  .modal-overlay.active {
+    display: flex;
+  }
+  
+  .modal {
+    background: var(--paper);
+    max-width: 800px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: 4px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+    position: relative;
+    animation: modalIn 0.3s ease-out;
+  }
+  
+  @keyframes modalIn {
+    from { opacity: 0; transform: scale(0.95) translateY(20px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  
+  .modal-header {
+    background: var(--forest-dark);
+    color: var(--paper);
+    padding: 20px 30px;
+    border-bottom: 3px solid var(--gold);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  
+  .modal-title {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 22px;
+  }
+  
+  .modal-close {
+    background: transparent;
+    border: 2px solid var(--paper);
+    color: var(--paper);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 18px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  
+  .modal-close:hover {
+    background: var(--paper);
+    color: var(--forest-dark);
+  }
+  
+  .modal-body {
+    padding: 30px;
+  }
+  
+  /* ===== КАРТОЧКИ ГРИБОВ ===== */
+  .mushroom-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+  }
+  
+  .mushroom-card {
+    background: var(--paper-dark);
+    border: 2px solid var(--paper-aged);
+    padding: 20px;
+    border-radius: 4px;
+    position: relative;
+    transition: all 0.3s;
+  }
+  
+  .mushroom-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  }
+  
+  .mushroom-illustration {
+    width: 100%;
+    height: 140px;
+    background: linear-gradient(135deg, #8b9d6a 0%, #6b7d4a 100%);
+    border-radius: 4px;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 70px;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .mushroom-illustration::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(circle at 30% 40%, rgba(255,255,255,0.1) 0%, transparent 50%);
+  }
+  
+  .mushroom-name {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 5px;
+  }
+  
+  .mushroom-type {
+    display: inline-block;
+    padding: 3px 10px;
+    font-size: 11px;
+    font-family: 'Special Elite', monospace;
+    letter-spacing: 1px;
+    border-radius: 2px;
+    margin-bottom: 10px;
+  }
+  
+  .type-edible {
+    background: var(--stamp-green);
+    color: var(--paper);
+  }
+  
+  .type-poisonous {
+    background: var(--stamp-red);
+    color: var(--paper);
+  }
+  
+  .type-unknown {
+    background: var(--paper-aged);
+    color: var(--ink-soft);
+  }
+  
+  .mushroom-features {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    margin-top: 10px;
+  }
+  
+  .mushroom-features li {
+    margin-left: 15px;
+    margin-bottom: 5px;
+    list-style: none;
+    position: relative;
+  }
+  
+  .mushroom-features li::before {
+    content: '•';
+    position: absolute;
+    left: -15px;
+    color: var(--forest);
+    font-weight: bold;
+  }
+  
+  /* ===== ПОКАЗАНИЯ ===== */
+  .testimony {
+    background: var(--paper-dark);
+    border-left: 4px solid var(--forest);
+    padding: 20px;
+    margin-bottom: 15px;
+    position: relative;
+  }
+  
+  .testimony-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+  }
+  
+  .testimony-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: var(--forest);
+    color: var(--paper);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: 700;
+    font-family: 'Libre Baskerville', serif;
+    flex-shrink: 0;
+  }
+  
+  .testimony-name {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  
+  .testimony-role {
+    font-size: 13px;
+    color: var(--ink-soft);
+    font-style: italic;
+  }
+  
+  .testimony-text {
+    font-family: 'Libre Baskerville', serif;
+    font-style: italic;
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--ink);
+    padding: 15px;
+    background: var(--paper);
+    border-radius: 2px;
+    position: relative;
+  }
+  
+  .testimony-text::before {
+    content: '«';
+    position: absolute;
+    top: -10px;
+    left: 10px;
+    font-size: 40px;
+    color: var(--forest);
+    font-family: 'Libre Baskerville', serif;
+  }
+  
+  .testimony-status {
+    margin-top: 15px;
+    padding: 8px 15px;
+    font-family: 'Special Elite', monospace;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-align: center;
+    border-radius: 2px;
+  }
+  
+  .status-unverified {
+    background: var(--paper-aged);
+    color: var(--ink-soft);
+  }
+  
+  .status-verified {
+    background: var(--stamp-green);
+    color: var(--paper);
+  }
+  
+  .status-contradicted {
+    background: var(--stamp-red);
+    color: var(--paper);
+  }
+  
+  /* ===== ЗАДАНИЯ ===== */
+  .task {
+    background: var(--paper-dark);
+    padding: 25px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+    border: 2px solid var(--paper-aged);
+  }
+  
+  .task-title {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--forest);
+  }
+  
+  .task-question {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--ink);
+    margin-bottom: 20px;
+  }
+  
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .option {
+    background: var(--paper);
+    border: 2px solid var(--paper-aged);
+    padding: 12px 18px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 14px;
+    line-height: 1.5;
+    border-radius: 3px;
+    text-align: left;
+    font-family: inherit;
+    color: var(--ink);
+  }
+  
+  .option:hover:not(:disabled) {
+    border-color: var(--forest);
+    background: #fff9e8;
+    transform: translateX(5px);
+  }
+  
+  .option:disabled {
+    cursor: not-allowed;
+    opacity: 0.7;
+  }
+  
+  .option.correct {
+    background: #d4e8c8;
+    border-color: var(--stamp-green);
+    color: var(--forest-dark);
+  }
+  
+  .option.wrong {
+    background: #e8c8c8;
+    border-color: var(--stamp-red);
+    color: var(--danger);
+  }
+  
+  .feedback {
+    margin-top: 20px;
+    padding: 15px 20px;
+    border-radius: 3px;
+    font-size: 14px;
+    line-height: 1.6;
+    display: none;
+  }
+  
+  .feedback.show {
+    display: block;
+    animation: feedbackIn 0.4s ease-out;
+  }
+  
+  @keyframes feedbackIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  .feedback.success {
+    background: #d4e8c8;
+    border-left: 4px solid var(--stamp-green);
+    color: var(--forest-dark);
+  }
+  
+  .feedback.error {
+    background: #e8c8c8;
+    border-left: 4px solid var(--stamp-red);
+    color: var(--danger);
+  }
+  
+  .feedback strong {
+    font-family: 'Special Elite', monospace;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 5px;
+  }
+  
+  /* ===== СПРАВОЧНИК ===== */
+  .reference-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    background: var(--paper);
+    font-size: 13px;
+  }
+  
+  .reference-table th {
+    background: var(--forest-dark);
+    color: var(--paper);
+    padding: 10px;
+    text-align: left;
+    font-family: 'Libre Baskerville', serif;
+    font-size: 14px;
+  }
+  
+  .reference-table td {
+    padding: 10px;
+    border-bottom: 1px solid var(--paper-aged);
+    vertical-align: top;
+  }
+  
+  .reference-table tr:hover {
+    background: var(--paper-dark);
+  }
+  
+  /* ===== КНОПКИ ===== */
+  .btn {
+    background: var(--forest-dark);
+    color: var(--paper);
+    border: none;
+    padding: 12px 24px;
+    font-family: 'Libre Baskerville', serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-radius: 3px;
+    letter-spacing: 1px;
+    box-shadow: 0 3px 0 #1a2818;
+  }
+  
+  .btn:hover {
+    background: var(--forest);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 0 #1a2818;
+  }
+  
+  .btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #1a2818;
+  }
+  
+  .btn-danger {
+    background: var(--danger);
+    box-shadow: 0 3px 0 #5a1a1a;
+  }
+  
+  .btn-danger:hover {
+    background: var(--danger-soft);
+    box-shadow: 0 4px 0 #5a1a1a;
+  }
+  
+  .btn-gold {
+    background: var(--gold);
+    color: var(--ink);
+    box-shadow: 0 3px 0 #7a5f20;
+  }
+  
+  .btn-gold:hover {
+    background: #c49f45;
+    box-shadow: 0 4px 0 #7a5f20;
+  }
+  
+  .btn-secondary {
+    background: transparent;
+    color: var(--ink);
+    border: 2px solid var(--ink);
+    box-shadow: none;
+  }
+  
+  .btn-secondary:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  
+  .btn-block {
+    width: 100%;
+    display: block;
+  }
+  
+  /* ===== ГИПОТЕЗА ===== */
+  .hypothesis-form {
+    background: var(--paper-dark);
+    padding: 25px;
+    border-radius: 4px;
+    border: 2px dashed var(--stamp-red);
+    margin-top: 20px;
+  }
+  
+  .hypothesis-form h3 {
+    font-family: 'Libre Baskerville', serif;
+    color: var(--danger);
+    margin-bottom: 15px;
+    text-align: center;
+    font-size: 20px;
+  }
+  
+  .form-group {
+    margin-bottom: 20px;
+  }
+  
+  .form-label {
+    display: block;
+    font-family: 'Special Elite', monospace;
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: var(--ink-soft);
+    margin-bottom: 8px;
+  }
+  
+  .form-select, .form-input {
+    width: 100%;
+    padding: 10px 14px;
+    background: var(--paper);
+    border: 2px solid var(--paper-aged);
+    border-radius: 3px;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--ink);
+  }
+  
+  .form-select:focus, .form-input:focus {
+    outline: none;
+    border-color: var(--forest);
+  }
+  
+  .evidence-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 200px;
+    overflow-y: auto;
+    padding: 10px;
+    background: var(--paper);
+    border: 2px solid var(--paper-aged);
+    border-radius: 3px;
+  }
+  
+  .evidence-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    background: var(--paper-dark);
+    border-radius: 3px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 13px;
+  }
+  
+  .evidence-item:hover {
+    background: #fff9e8;
+  }
+  
+  .evidence-item.selected {
+    background: var(--forest);
+    color: var(--paper);
+  }
+  
+  .evidence-checkbox {
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--ink-soft);
+    border-radius: 3px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+  }
+  
+  .evidence-item.selected .evidence-checkbox {
+    background: var(--paper);
+    color: var(--forest-dark);
+  }
+  
+  /* ===== ФИНАЛ ===== */
+  .final-screen {
+    background: var(--paper);
+    padding: 40px;
+    border-radius: 4px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    text-align: center;
+  }
+  
+  .final-stamp {
+    display: inline-block;
+    padding: 15px 40px;
+    border: 4px solid var(--stamp-green);
+    color: var(--stamp-green);
+    font-family: 'Special Elite', monospace;
+    font-size: 28px;
+    letter-spacing: 5px;
+    margin-bottom: 20px;
+    transform: rotate(-5deg);
+  }
+  
+  .final-title {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 32px;
+    color: var(--ink);
+    margin-bottom: 20px;
+  }
+  
+  .reconstruction {
+    background: var(--paper-dark);
+    padding: 25px;
+    border-radius: 4px;
+    margin: 25px 0;
+    text-align: left;
+    line-height: 1.8;
+    font-size: 15px;
+  }
+  
+  .reconstruction h3 {
+    font-family: 'Libre Baskerville', serif;
+    color: var(--forest-dark);
+    margin-bottom: 15px;
+    font-size: 18px;
+  }
+  
+  .reconstruction-item {
+    padding-left: 25px;
+    position: relative;
+    margin-bottom: 10px;
+  }
+  
+  .reconstruction-item::before {
+    content: '➤';
+    position: absolute;
+    left: 0;
+    color: var(--forest);
+  }
+  
+  .skills-section {
+    background: var(--forest-dark);
+    color: var(--paper);
+    padding: 25px;
+    border-radius: 4px;
+    margin: 25px 0;
+    text-align: left;
+  }
+  
+  .skills-section h3 {
+    font-family: 'Libre Baskerville', serif;
+    margin-bottom: 15px;
+    font-size: 18px;
+  }
+  
+  .skills-list {
+    list-style: none;
+  }
+  
+  .skills-list li {
+    padding: 8px 0;
+    padding-left: 30px;
+    position: relative;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  
+  .skills-list li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-weight: bold;
+  }
+  
+  /* ===== УВЕДОМЛЕНИЯ ===== */
+  .notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: var(--paper);
+    padding: 15px 25px;
+    border-left: 5px solid var(--stamp-green);
+    border-radius: 3px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+    z-index: 1000;
+    max-width: 350px;
+    transform: translateX(400px);
+    transition: transform 0.4s ease-out;
+  }
+  
+  .notification.show {
+    transform: translateX(0);
+  }
+  
+  .notification.danger {
+    border-left-color: var(--stamp-red);
+  }
+  
+  .notification-title {
+    font-family: 'Special Elite', monospace;
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: var(--stamp-green);
+    margin-bottom: 5px;
+  }
+  
+  .notification.danger .notification-title {
+    color: var(--stamp-red);
+  }
+  
+  .notification-text {
+    font-size: 14px;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  
+  /* ===== АДАПТИВНОСТЬ ===== */
+  @media (max-width: 768px) {
+    body { padding: 10px; }
+    .case-folder { padding: 30px 25px; }
+    .case-title { font-size: 26px; }
+    .case-meta { grid-template-columns: 1fr; }
+    .board { padding: 20px; }
+    .board-grid { grid-template-columns: 1fr; }
+    .modal-body { padding: 20px; }
+    .mushroom-grid { grid-template-columns: 1fr; }
+    .final-screen { padding: 25px; }
+    .final-title { font-size: 24px; }
+    .final-stamp { font-size: 20px; padding: 10px 25px; }
+  }
+  
+  .hidden { display: none !important; }
+  
+  .stamp {
+    display: inline-block;
+    padding: 4px 12px;
+    font-family: 'Special Elite', monospace;
+    font-size: 12px;
+    letter-spacing: 2px;
+    border-radius: 2px;
+    transform: rotate(-2deg);
+  }
+  
+  .stamp-danger {
+    background: var(--stamp-red);
+    color: var(--paper);
+    border: 2px solid var(--stamp-red);
+  }
+  
+  .stamp-safe {
+    background: var(--stamp-green);
+    color: var(--paper);
+    border: 2px solid var(--stamp-green);
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- СТАРТОВЫЙ ЭКРАН -->
+  <div class="start-screen" id="startScreen">
+    <div class="case-folder">
+      <div class="case-number">ДЕЛО № 7 / 2026</div>
+      <h1 class="case-title">Отравление в лагере «Лесная поляна»</h1>
+      <p class="case-subtitle">Расследование по материалам юных натуралистов</p>
+      
+      <div class="case-brief">
+        <strong>Что произошло:</strong> В школьном лагере «Лесная поляна» после ужина трое детей почувствовали себя плохо. Повар приготовил грибной суп из грибов, которые ребята собрали во время похода в лес. Врач подозревает <strong>отравление ядовитыми грибами</strong>.
+        <br><br>
+        <strong>Ваша задача:</strong> Изучить корзину с грибами, допросить юных натуралистов, применить знания о грибах-двойниках и установить, кто ошибся при сборе и какие опасные грибы попали в суп.
+      </div>
+      
+      <div class="case-meta">
+        <div class="meta-item">
+          <div class="meta-label">МЕСТО ПРОИСШЕСТВИЯ</div>
+          <div class="meta-value">Лагерь «Лесная поляна», Московская область</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">ДАТА</div>
+          <div class="meta-value">Сентябрь 2026 года</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">ПОДОЗРЕВАЕМЫЕ</div>
+          <div class="meta-value">4 юных натуралиста</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">УЛИКИ</div>
+          <div class="meta-value">Корзина с грибами, показания, атлас</div>
+        </div>
+      </div>
+      
+      <button class="btn-start" onclick="startInvestigation()">
+        🔍 Начать расследование
+      </button>
+    </div>
+  </div>
+
+  <!-- ЭКРАН РАССЛЕДОВАНИЯ -->
+  <div class="investigation-screen" id="investigationScreen">
+    <div class="case-header">
+      <div class="case-id">ДЕЛО № 7 / 2026</div>
+      <h1>Отравление в лагере «Лесная поляна»</h1>
+      <div class="progress-bar">
+        <span class="progress-text">Изучено материалов:</span>
+        <span class="progress-count"><span id="progressCurrent">0</span> / <span id="progressTotal">8</span></span>
+      </div>
+    </div>
+    
+    <div class="board">
+      <div class="board-title">◆ ДОСКА РАССЛЕДОВАНИЯ ◆</div>
+      <div class="board-grid" id="boardGrid">
+        <!-- Карточки будут добавлены через JS -->
+      </div>
+    </div>
+    
+    <div style="text-align: center; margin-top: 20px;">
+      <button class="btn btn-gold" onclick="openHypothesis()">
+        📝 Выдвинуть версию
+      </button>
+    </div>
+  </div>
+
+</div>
+
+<!-- МОДАЛЬНОЕ ОКНО -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 class="modal-title" id="modalTitle">Заголовок</h2>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody">
+      <!-- Содержимое -->
+    </div>
+  </div>
+</div>
+
+<!-- УВЕДОМЛЕНИЕ -->
+<div class="notification" id="notification">
+  <div class="notification-title" id="notificationTitle">УЛИКА НАЙДЕНА</div>
+  <div class="notification-text" id="notificationText">Текст уведомления</div>
+</div>
+
+<script>
+// ===== СОСТОЯНИЕ ИГРЫ =====
+const gameState = {
+  started: false,
+  examinedMaterials: new Set(),
+  discoveredClues: new Set(),
+  interviewedChildren: new Set(),
+  identifiedMushrooms: {},
+  testimonyStatus: {},
+  hypothesisAttempts: 0,
+  currentTask: null,
+  completedTasks: new Set(),
+  finished: false
+};
+
+// ===== ДАННЫЕ ДЕЛА =====
+const boardCards = [
+  {
+    id: 'basket',
+    icon: '🧺',
+    title: 'Корзина с грибами',
+    desc: 'Грибы, собранные ребятами',
+    status: 'available',
+    action: 'openBasket'
+  },
+  {
+    id: 'reference',
+    icon: '📖',
+    title: 'Атлас-определитель',
+    desc: 'Признаки грибов-двойников',
+    status: 'available',
+    action: 'openReference'
+  },
+  {
+    id: 'testimonies',
+    icon: '👥',
+    title: 'Показания детей',
+    desc: 'Допрос юных натуралистов',
+    status: 'available',
+    action: 'openTestimonies'
+  },
+  {
+    id: 'medical',
+    icon: '🏥',
+    title: 'Медицинское заключение',
+    desc: 'Симптомы отравления',
+    status: 'available',
+    action: 'openMedical'
+  },
+  {
+    id: 'forest',
+    icon: '🌲',
+    title: 'Место сбора',
+    desc: 'Схема леса и маршруты',
+    status: 'available',
+    action: 'openForest'
+  },
+  {
+    id: 'rules',
+    icon: '⚠️',
+    title: 'Правила сбора',
+    desc: 'Как правильно собирать грибы',
+    status: 'available',
+    action: 'openRules'
+  },
+  {
+    id: 'analysis',
+    icon: '🔬',
+    title: 'Анализ грибов',
+    desc: 'Определить каждый гриб в корзине',
+    status: 'locked',
+    action: 'openAnalysis',
+    unlock: ['basket', 'reference']
+  },
+  {
+    id: 'finalReport',
+    icon: '📋',
+    title: 'Итоговый отчёт',
+    desc: 'Все улики в одном месте',
+    status: 'locked',
+    action: 'openFinalReport',
+    unlock: ['analysis']
+  }
+];
+
+const mushrooms = [
+  {
+    id: 'white',
+    name: 'Белый гриб',
+    emoji: '🍄',
+    type: 'edible',
+    features: [
+      'Шляпка снизу белая или желтоватая',
+      'На ножке рисунок в виде белой сеточки',
+      'Мякоть на срезе белая, не меняет цвет'
+    ],
+    collectedBy: 'Витя',
+    inBasket: true
+  },
+  {
+    id: 'bile',
+    name: 'Желчный гриб (ложный белый)',
+    emoji: '🍄',
+    type: 'poisonous',
+    features: [
+      'Шляпка снизу розоватая',
+      'На ножке рисунок в виде тёмной сеточки',
+      'Мякоть на срезе розовеет',
+      'Не ядовитый, но очень горький'
+    ],
+    collectedBy: 'Витя',
+    inBasket: true
+  },
+  {
+    id: 'honey',
+    name: 'Опёнок осенний',
+    emoji: '🍄',
+    type: 'edible',
+    features: [
+      'Шляпка снизу желтовато-белая со светлыми пятнышками',
+      'На ножке есть кольцо',
+      'Мякоть белая с приятным запахом'
+    ],
+    collectedBy: 'Катя',
+    inBasket: true
+  },
+  {
+    id: 'falseHoney',
+    name: 'Ложный опёнок (кирпично-красный)',
+    emoji: '🍄',
+    type: 'poisonous',
+    features: [
+      'Шляпка снизу тёмная',
+      'На ножке нет кольца',
+      'Мякоть желтоватая с неприятным запахом'
+    ],
+    collectedBy: 'Катя',
+    inBasket: true
+  },
+  {
+    id: 'champignon',
+    name: 'Шампиньон',
+    emoji: '🍄',
+    type: 'edible',
+    features: [
+      'Шляпка снизу розовая или фиолетовая',
+      'На ножке нет мешочка',
+      'Мякоть белая, приятная'
+    ],
+    collectedBy: 'Дима',
+    inBasket: true
+  },
+  {
+    id: 'pale',
+    name: 'Бледная поганка',
+    emoji: '🍄',
+    type: 'poisonous',
+    features: [
+      'Шляпка снизу белая',
+      'Внизу ножки разорванный мешочек',
+      'Смертельно ядовитый гриб!'
+    ],
+    collectedBy: 'Дима',
+    inBasket: true
+  },
+  {
+    id: 'milk',
+    name: 'Груздь настоящий',
+    emoji: '🍄',
+    type: 'edible',
+    features: [
+      'Шляпка воронковидная, белая',
+      'Растёт группами',
+      'Используется для засолки'
+    ],
+    collectedBy: 'Маша',
+    inBasket: true
+  }
+];
+
+const children = [
+  {
+    id: 'vitya',
+    name: 'Витя',
+    initial: 'В',
+    role: 'Собирал белые грибы у берёз',
+    testimony: 'Я нашёл несколько белых грибов под берёзами. Срезал их ножом, как нас учили. Один гриб был немного странный — мякоть на срезе казалась розоватой, но я подумал, что это просто молодой грибок. Я положил его в корзину.',
+    collectedMushrooms: ['white', 'bile'],
+    mistake: 'Не заметил розоватую мякоть и тёмную сеточку на ножке желчного гриба'
+  },
+  {
+    id: 'katya',
+    name: 'Катя',
+    initial: 'К',
+    role: 'Собирала опята на пнях',
+    testimony: 'Мы с Димой нашли много опят на старом пню. Я срезала их аккуратно, старалась не повредить грибницу. Один грибок отличался — шляпка снизу была тёмная, но я решила, что это просто старый опёнок.',
+    collectedMushrooms: ['honey', 'falseHoney'],
+    mistake: 'Не обратила внимание на тёмную шляпку снизу и отсутствие кольца на ножке'
+  },
+  {
+    id: 'dima',
+    name: 'Дима',
+    initial: 'Д',
+    role: 'Собирал шампиньоны на поляне',
+    testimony: 'Я нашёл на поляне несколько шампиньонов. Они выглядели как обычные белые грибы с розовой шляпкой снизу. Но один гриб был полностью белый, и я подумал, что это просто другой вид шампиньона.',
+    collectedMushrooms: ['champignon', 'pale'],
+    mistake: 'Не заметил мешочек внизу ножки бледной поганки'
+  },
+  {
+    id: 'masha',
+    name: 'Маша',
+    initial: 'М',
+    role: 'Опытная, собирала грузди',
+    testimony: 'Я собирала грузди в овраге. Знаю их хорошо — шляпка воронковидная, растут группами. Срезала ножом, не разгребая листву. Все грибы положила в отдельную корзинку.',
+    collectedMushrooms: ['milk'],
+    mistake: null
+  }
+];
+
+const medicalReport = {
+  symptoms: [
+    'Тошнота и рвота через 2-3 часа после ужина',
+    'Боли в животе',
+    'Слабость и головокружение',
+    'Горький привкус во рту (у некоторых)'
+  ],
+  affected: ['Витя', 'Катя', 'Дима'],
+  notAffected: ['Маша'],
+  conclusion: 'Симптомы указывают на отравление грибами. Разные типы симптомов могут указывать на разные виды ядовитых грибов.'
+};
+
+// ===== ФУНКЦИИ =====
+function startInvestigation() {
+  gameState.started = true;
+  document.getElementById('startScreen').style.display = 'none';
+  document.getElementById('investigationScreen').classList.add('active');
+  renderBoard();
+  updateProgress();
+}
+
+function renderBoard() {
+  const grid = document.getElementById('boardGrid');
+  grid.innerHTML = '';
+  
+  boardCards.forEach(card => {
+    const isUnlocked = isCardUnlocked(card);
+    const isStudied = gameState.examinedMaterials.has(card.id);
+    
+    let statusClass = 'status-locked';
+    let statusText = '🔒 НЕ ДОСТУПНО';
+    
+    if (isStudied) {
+      statusClass = 'status-studied';
+      statusText = '✓ ИЗУЧЕНО';
+    } else if (isUnlocked) {
+      statusClass = 'status-available';
+      statusText = '● ДОСТУПНО';
+    }
+    
+    const cardEl = document.createElement('div');
+    cardEl.className = 'board-card';
+    cardEl.style.opacity = isUnlocked ? '1' : '0.5';
+    cardEl.style.cursor = isUnlocked ? 'pointer' : 'not-allowed';
+    
+    cardEl.innerHTML = `
+      <div class="card-icon">${card.icon}</div>
+      <div class="card-title">${card.title}</div>
+      <div class="card-desc">${card.desc}</div>
+      <div class="card-status ${statusClass}">${statusText}</div>
+    `;
+    
+    if (isUnlocked) {
+      cardEl.onclick = () => handleCardClick(card);
+    }
+    
+    grid.appendChild(cardEl);
+  });
+}
+
+function isCardUnlocked(card) {
+  if (!card.unlock) return true;
+  return card.unlock.every(id => gameState.examinedMaterials.has(id));
+}
+
+function handleCardClick(card) {
+  switch(card.action) {
+    case 'openBasket': openBasket(); break;
+    case 'openReference': openReference(); break;
+    case 'openTestimonies': openTestimonies(); break;
+    case 'openMedical': openMedical(); break;
+    case 'openForest': openForest(); break;
+    case 'openRules': openRules(); break;
+    case 'openAnalysis': openAnalysis(); break;
+    case 'openFinalReport': openFinalReport(); break;
+  }
+}
+
+function markAsStudied(id) {
+  if (!gameState.examinedMaterials.has(id)) {
+    gameState.examinedMaterials.add(id);
+    updateProgress();
+    renderBoard();
+    showNotification('МАТЕРИАЛ ИЗУЧЕН', 'Новая информация добавлена на доску расследования');
+  }
+}
+
+function updateProgress() {
+  document.getElementById('progressCurrent').textContent = gameState.examinedMaterials.size;
+  document.getElementById('progressTotal').textContent = boardCards.length;
+}
+
+function openModal(title, content) {
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalBody').innerHTML = content;
+  document.getElementById('modalOverlay').classList.add('active');
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('active');
+}
+
+function showNotification(title, text, type = 'success') {
+  const notif = document.getElementById('notification');
+  document.getElementById('notificationTitle').textContent = title;
+  document.getElementById('notificationText').textContent = text;
+  notif.className = 'notification ' + type;
+  notif.classList.add('show');
+  
+  setTimeout(() => {
+    notif.classList.remove('show');
+  }, 3500);
+}
+
+// ===== ФУНКЦИИ РАЗДЕЛОВ =====
+function openBasket() {
+  markAsStudied('basket');
+  
+  const inBasket = mushrooms.filter(m => m.inBasket);
+  let content = `
+    <p style="margin-bottom: 20px; line-height: 1.7;">
+      В корзине обнаружено <strong>7 грибов</strong>, которые ребята собрали во время похода. 
+      Каждый гриб имеет свои характерные признаки. Изучите их внимательно — среди них могут быть ядовитые!
+    </p>
+    <div class="mushroom-grid">
+  `;
+  
+  inBasket.forEach(m => {
+    const typeLabel = m.type === 'edible' ? 'СЪЕДОБНЫЙ' : 'ТРЕБУЕТ ПРОВЕРКИ';
+    const typeClass = m.type === 'edible' ? 'type-edible' : 'type-unknown';
+    
+    content += `
+      <div class="mushroom-card">
+        <div class="mushroom-illustration">${m.emoji}</div>
+        <div class="mushroom-name">${m.name}</div>
+        <div class="mushroom-type ${typeClass}">${typeLabel}</div>
+        <div style="font-size: 13px; color: var(--ink-soft); margin-top: 8px;">
+          <strong>Собран:</strong> ${m.collectedBy}
+        </div>
+        <ul class="mushroom-features">
+          ${m.features.map(f => `<li>${f}</li>`).join('')}
+        </ul>
+      </div>
+    `;
+  });
+  
+  content += `</div>`;
+  
+  openModal('🧺 Корзина с грибами', content);
+}
+
+function openReference() {
+  markAsStudied('reference');
+  
+  let content = `
+    <p style="margin-bottom: 20px; line-height: 1.7;">
+      <strong>Важно!</strong> Многие ядовитые грибы похожи на съедобные. Их называют <strong>грибами-двойниками</strong>. 
+      Чтобы не ошибиться, нужно знать отличительные признаки каждого вида.
+    </p>
+    
+    <h3 style="font-family: 'Libre Baskerville', serif; margin: 25px 0 15px; color: var(--forest-dark);">
+      🔸 Белый гриб и Желчный гриб
+    </h3>
+    <table class="reference-table">
+      <tr>
+        <th>Признак</th>
+        <th style="background: var(--stamp-green);">Белый гриб (съедобный)</th>
+        <th style="background: var(--stamp-red);">Желчный гриб (несъедобный)</th>
+      </tr>
+      <tr>
+        <td><strong>Шляпка снизу</strong></td>
+        <td>Белая или желтоватая</td>
+        <td>Розоватая</td>
+      </tr>
+      <tr>
+        <td><strong>Рисунок на ножке</strong></td>
+        <td>Белая сеточка</td>
+        <td>Тёмная сеточка</td>
+      </tr>
+      <tr>
+        <td><strong>Мякоть на срезе</strong></td>
+        <td>Белая, не меняет цвет</td>
+        <td>Розовеет</td>
+      </tr>
+      <tr>
+        <td><strong>Вкус</strong></td>
+        <td>Приятный</td>
+        <td>Очень горький</td>
+      </tr>
+    </table>
+    
+    <h3 style="font-family: 'Libre Baskerville', serif; margin: 25px 0 15px; color: var(--forest-dark);">
+      🔸 Опёнок осенний и Ложный опёнок
+    </h3>
+    <table class="reference-table">
+      <tr>
+        <th>Признак</th>
+        <th style="background: var(--stamp-green);">Опёнок осенний (съедобный)</th>
+        <th style="background: var(--stamp-red);">Ложный опёнок (ядовитый)</th>
+      </tr>
+      <tr>
+        <td><strong>Шляпка снизу</strong></td>
+        <td>Желтовато-белая со светлыми пятнышками</td>
+        <td>Тёмная</td>
+      </tr>
+      <tr>
+        <td><strong>Кольцо на ножке</strong></td>
+        <td>Есть кольцо</td>
+        <td>Нет кольца</td>
+      </tr>
+      <tr>
+        <td><strong>Мякоть</strong></td>
+        <td>Белая с приятным запахом</td>
+        <td>Желтоватая с неприятным запахом</td>
+      </tr>
+    </table>
+    
+    <h3 style="font-family: 'Libre Baskerville', serif; margin: 25px 0 15px; color: var(--forest-dark);">
+      🔸 Шампиньон и Бледная поганка
+    </h3>
+    <table class="reference-table">
+      <tr>
+        <th>Признак</th>
+        <th style="background: var(--stamp-green);">Шампиньон (съедобный)</th>
+        <th style="background: var(--stamp-red);">Бледная поганка (смертельно ядовитая!)</th>
+      </tr>
+      <tr>
+        <td><strong>Шляпка снизу</strong></td>
+        <td>Розовая или фиолетовая</td>
+        <td>Белая</td>
+      </tr>
+      <tr>
+        <td><strong>Нижняя часть ножки</strong></td>
+        <td>Без мешочка</td>
+        <td>Разорванный мешочек</td>
+      </tr>
+    </table>
+    
+    <div style="margin-top: 25px; padding: 15px; background: #e8c8c8; border-left: 4px solid var(--stamp-red); border-radius: 3px;">
+      <strong style="color: var(--danger);">⚠️ ВАЖНО:</strong> Бледная поганка — один из самых ядовитых грибов в мире! 
+      Даже небольшой кусочек может вызвать тяжёлое отравление.
+    </div>
+  `;
+  
+  openModal('📖 Атлас-определитель грибов', content);
+}
+
+function openTestimonies() {
+  markAsStudied('testimonies');
+  
+  let content = `
+    <p style="margin-bottom: 20px; line-height: 1.7;">
+      Следствие допросило четырёх юных натуралистов, которые собирали грибы. 
+      Изучите их показания внимательно — в них могут быть важные детали.
+    </p>
+  `;
+  
+  children.forEach(child => {
+    const status = gameState.testimonyStatus[child.id] || 'unverified';
+    let statusClass = 'status-unverified';
+    let statusText = '○ НЕ ПРОВЕРЕНО';
+    
+    if (status === 'verified') {
+      statusClass = 'status-verified';
+      statusText = '✓ ПОДТВЕРЖДЕНО';
+    } else if (status === 'contradicted') {
+      statusClass = 'status-contradicted';
+      statusText = '✗ ОБНАРУЖЕНО ПРОТИВОРЕЧИЕ';
+    }
+    
+    content += `
+      <div class="testimony">
+        <div class="testimony-header">
+          <div class="testimony-avatar">${child.initial}</div>
+          <div>
+            <div class="testimony-name">${child.name}</div>
+            <div class="testimony-role">${child.role}</div>
+          </div>
+        </div>
+        <div class="testimony-text">${child.testimony}</div>
+        <div class="testimony-status ${statusClass}">${statusText}</div>
+        ${status === 'unverified' ? `
+          <button class="btn btn-secondary" style="margin-top: 15px;" onclick="verifyTestimony('${child.id}')">
+            🔍 Проверить показание
+          </button>
+        ` : ''}
+      </div>
+    `;
+  });
+  
+  openModal('👥 Показания детей', content);
+}
+
+function verifyTestimony(childId) {
+  const child = children.find(c => c.id === childId);
+  
+  let content = `
+    <div class="testimony">
+      <div class="testimony-header">
+        <div class="testimony-avatar">${child.initial}</div>
+        <div>
+          <div class="testimony-name">${child.name}</div>
+          <div class="testimony-role">${child.role}</div>
+        </div>
+      </div>
+      <div class="testimony-text">${child.testimony}</div>
+    </div>
+    
+    <div class="task" style="margin-top: 25px;">
+      <div class="task-title">🔍 Задание: Проверить показание</div>
+      <div class="task-question">
+        Проанализируйте показание ${child.name} и определите, какую ошибку он(а) мог(ла) допустить при сборе грибов.
+        ${child.mistake ? `<br><br><em>Подсказка: вспомните признаки грибов-двойников из атласа-определителя.</em>` : ''}
+      </div>
+  `;
+  
+  if (child.mistake) {
+    content += `
+      <div class="options">
+        <button class="option" onclick="checkTestimony('${child.id}', false)">
+          ${child.name} собрал(а) все грибы правильно, ошибок нет
+        </button>
+        <button class="option" onclick="checkTestimony('${child.id}', true)">
+          ${child.name} ошибся(лась) и взял(а) ядовитый гриб-двойник
+        </button>
+        <button class="option" onclick="checkTestimony('${child.id}', false)">
+          ${child.name} нарушил(а) правила сбора грибов
+        </button>
+      </div>
+    `;
+  } else {
+    content += `
+      <div class="options">
+        <button class="option" onclick="checkTestimony('${child.id}', true)">
+          ${child.name} собрал(а) все грибы правильно, ошибок нет
+        </button>
+        <button class="option" onclick="checkTestimony('${child.id}', false)">
+          ${child.name} ошибся(лась) и взял(а) ядовитый гриб-двойник
+        </button>
+        <button class="option" onclick="checkTestimony('${child.id}', false)">
+          ${child.name} нарушил(а) правила сбора грибов
+        </button>
+      </div>
+    `;
+  }
+  
+  content += `<div class="feedback" id="testimonyFeedback"></div></div>`;
+  
+  openModal(`🔍 Проверка показания: ${child.name}`, content);
+}
+
+function checkTestimony(childId, isCorrect) {
+  const child = children.find(c => c.id === childId);
+  const feedback = document.getElementById('testimonyFeedback');
+  const buttons = document.querySelectorAll('.option');
+  
+  buttons.forEach(btn => btn.disabled = true);
+  
+  if (isCorrect) {
+    gameState.testimonyStatus[childId] = child.mistake ? 'contradicted' : 'verified';
+    
+    if (child.mistake) {
+      feedback.className = 'feedback show error';
+      feedback.innerHTML = `
+        <strong>⚠️ ОБНАРУЖЕНО ПРОТИВОРЕЧИЕ</strong>
+        ${child.name} действительно ошибся(лась)!<br><br>
+        <strong>Ошибка:</strong> ${child.mistake}<br><br>
+        <em>Это показание отмечено на доске расследования.</em>
+      `;
+      showNotification('ПРОТИВОРЕЧИЕ', `${child.name} взял(а) ядовитый гриб-двойник`, 'danger');
+    } else {
+      feedback.className = 'feedback show success';
+      feedback.innerHTML = `
+        <strong>✓ ПОКАЗАНИЕ ПОДТВЕРЖДЕНО</strong>
+        ${child.name} действительно собрал(а) грибы правильно.<br><br>
+        <em>Это показание отмечено на доске расследования.</em>
+      `;
+      showNotification('ПОДТВЕРЖДЕНО', `Показание ${child.name} не содержит ошибок`);
+    }
+  } else {
+    feedback.className = 'feedback show error';
+    feedback.innerHTML = `
+      <strong>✗ НЕВЕРНО</strong>
+      Попробуйте ещё раз. Внимательно изучите показание и сравните с признаками грибов из атласа-определителя.
+    `;
+    buttons.forEach(btn => btn.disabled = false);
+  }
+  
+  renderBoard();
+}
+
+function openMedical() {
+  markAsStudied('medical');
+  
+  let content = `
+    <p style="margin-bottom: 20px; line-height: 1.7;">
+      Медицинское заключение врача лагеря:
+    </p>
+    
+    <div style="background: var(--paper-dark); padding: 20px; border-radius: 4px; margin-bottom: 20px;">
+      <h3 style="font-family: 'Libre Baskerville', serif; color: var(--danger); margin-bottom: 15px;">
+        🏥 Симптомы отравления
+      </h3>
+      <ul style="line-height: 1.8; padding-left: 20px;">
+        ${medicalReport.symptoms.map(s => `<li>${s}</li>`).join('')}
+      </ul>
+    </div>
+    
+    <div style="background: var(--paper-dark); padding: 20px; border-radius: 4px; margin-bottom: 20px;">
+      <h3 style="font-family: 'Libre Baskerville', serif; color: var(--forest-dark); margin-bottom: 15px;">
+        👥 Пострадавшие
+      </h3>
+      <p><strong>Отравились:</strong> ${medicalReport.affected.join(', ')}</p>
+      <p><strong>Не пострадали:</strong> ${medicalReport.notAffected.join(', ')}</p>
+    </div>
+    
+    <div style="padding: 15px; background: #e8c8c8; border-left: 4px solid var(--stamp-red); border-radius: 3px;">
+      <strong style="color: var(--danger);">⚕️ Заключение врача:</strong><br>
+      ${medicalReport.conclusion}
+    </div>
+    
+    <div style="margin-top: 20px; padding: 15px; background: #d4e8c8; border-left: 4px solid var(--stamp-green); border-radius: 3px;">
+      <strong style="color: var(--forest-dark);">💡 Важная улика:</strong><br>
+      Маша не пострадала, хотя тоже ела суп. Почему? Она собирала грузди отдельно и уверена, что не ошиблась.
+    </div>
+  `;
+  
+  openModal('🏥 Медицинское заключение', content);
+}
+
+function openForest() {
+  markAsStudied('forest');
+  
+  let content = `
+    <p style="margin-bottom: 20px; line-height: 1.7;">
+      Схема леса и места, где ребята собирали грибы:
+    </p>
+    
+    <div style="background: linear-gradient(135deg, #6b7d4a 0%, #3d5a3a 100%); padding: 30px; border-radius: 4px; color: var(--paper); position: relative; min-height: 300px;">
+      <div style="position: absolute; top: 20px; left: 20px; font-size: 40px;">🌲</div>
+      <div style="position: absolute; top: 50px; right: 30px; font-size: 40px;">🌲</div>
+      <div style="position: absolute; bottom: 30px; left: 50px; font-size: 40px;">🌲</div>
+      <div style="position: absolute; bottom: 50px; right: 60px; font-size: 40px;">🌲</div>
+      
+      <div style="position: absolute; top: 80px; left: 100px; background: rgba(255,255,255,0.9); color: var(--ink); padding: 10px; border-radius: 3px; font-size: 13px; max-width: 150px;">
+        <strong>📍 Место Вити</strong><br>
+        Под берёзами<br>
+        <em>Белые грибы</em>
+      </div>
+      
+      <div style="position: absolute; top: 150px; right: 100px; background: rgba(255,255,255,0.9); color: var(--ink); padding: 10px; border-radius: 3px; font-size: 13px; max-width: 150px;">
+        <strong>📍 Место Кати</strong><br>
+        На пнях<br>
+        <em>Опята</em>
+      </div>
+      
+      <div style="position: absolute; bottom: 100px; left: 150px; background: rgba(255,255,255,0.9); color: var(--ink); padding: 10px; border-radius: 3px; font-size: 13px; max-width: 150px;">
+        <strong>📍 Место Димы</strong><br>
+        На поляне<br>
+        <em>Шампиньоны</em>
+      </div>
+      
+      <div style="position: absolute; bottom: 80px; right: 150px; background: rgba(255,255,255,0.9); color: var(--ink); padding: 10px; border-radius: 3px; font-size: 13px; max-width: 150px;">
+        <strong>📍 Место Маши</strong><br>
+        В овраге<br>
+        <em>Грузди</em>
+      </div>
+    </div>
+    
+    <div style="margin-top: 20px; padding: 15px; background: var(--paper-dark); border-radius: 4px;">
+      <strong>💡 Наблюдение:</strong> Каждый ребёнок собирал грибы в своём месте и искал определённые виды. 
+      Это поможет понять, кто мог ошибиться.
+    </div>
+  `;
+  
+  openModal('🌲 Место сбора грибов', content);
+}
+
+function openRules() {
+  markAsStudied('rules');
+  
+  let content = `
+    <p style="margin-bottom: 20px; line-height: 1.7;">
+      Правила безопасного сбора грибов, которые должны были знать юные натуралисты:
+    </p>
+    
+    <div style="background: var(--paper-dark); padding: 20px; border-radius: 4px;">
+      <ol style="line-height: 2; padding-left: 25px;">
+        <li><strong>Собирать грибы только со взрослыми</strong>, которые хорошо знают грибы</li>
+        <li><strong>Не разгребать листву и мох</strong> — грибница может высохнуть и погибнуть</li>
+        <li><strong>Срезать грибы ножом</strong>, чтобы не повредить грибницу</li>
+        <li><strong>Не брать старые грибы</strong> — в них могут накапливаться вредные вещества</li>
+        <li><strong>Не собирать грибы возле дорог</strong>, промышленных предприятий и городских скверов</li>
+        <li><strong>Знать отличительные признаки</strong> съедобных грибов и их ядовитых двойников</li>
+        <li><strong>Если сомневаешься — не бери гриб!</strong></li>
+      </ol>
+    </div>
+    
+    <div style="margin-top: 20px; padding: 15px; background: #e8c8c8; border-left: 4px solid var(--stamp-red); border-radius: 3px;">
+      <strong style="color: var(--danger);">⚠️ Вопрос для расследования:</strong><br>
+      Все ли ребята соблюдали эти правила? Кто из них мог нарушить правило №6 или №7?
+    </div>
+  `;
+  
+  openModal('⚠️ Правила сбора грибов', content);
+}
+
+function openAnalysis() {
+  if (!gameState.examinedMaterials.has('basket') || !gameState.examinedMaterials.has('reference')) {
+    showNotification('НЕДОСТУПНО', 'Сначала изучите корзину с грибами и атлас-определитель', 'danger');
+    return;
+  }
+  
+  markAsStudied('analysis');
+  
+  const inBasket = mushrooms.filter(m => m.inBasket);
+  
+  let content = `
+    <p style="margin-bottom: 20px; line-height: 1.7;">
+      <strong>Задание:</strong> Используя знания из атласа-определителя, определите каждый гриб в корзине. 
+      Для каждого гриба укажите, съедобный он или ядовитый.
+    </p>
+    
+    <div style="display: flex; flex-direction: column; gap: 15px;">
+  `;
+  
+  inBasket.forEach((m, idx) => {
+    const userAnswer = gameState.identifiedMushrooms[m.id];
+    const isCorrect = userAnswer === m.type;
+    const isAnswered = userAnswer !== undefined;
+    
+    content += `
+      <div class="task" style="margin-bottom: 0;">
+        <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
+          <div style="font-size: 40px;">${m.emoji}</div>
+          <div>
+            <div style="font-family: 'Libre Baskerville', serif; font-size: 16px; font-weight: 700;">
+              Гриб №${idx + 1}
+            </div>
+            <div style="font-size: 13px; color: var(--ink-soft);">
+              Собран: ${m.collectedBy}
+            </div>
+          </div>
+        </div>
+        
+        <div style="font-size: 14px; margin-bottom: 10px;">
+          <strong>Признаки:</strong>
+          <ul style="margin-top: 5px; padding-left: 20px; line-height: 1.6;">
+            ${m.features.map(f => `<li>${f}</li>`).join('')}
+          </ul>
+        </div>
+        
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <button class="btn ${userAnswer === 'edible' ? 'btn-secondary' : ''}" 
+                  style="background: ${userAnswer === 'edible' ? 'var(--stamp-green)' : 'var(--forest-dark)'}; flex: 1; min-width: 150px;"
+                  onclick="identifyMushroom('${m.id}', 'edible')"
+                  ${isAnswered ? 'disabled' : ''}>
+            ✓ Съедобный
+          </button>
+          <button class="btn ${userAnswer === 'poisonous' ? 'btn-secondary' : ''}" 
+                  style="background: ${userAnswer === 'poisonous' ? 'var(--stamp-red)' : 'var(--danger)'}; flex: 1; min-width: 150px;"
+                  onclick="identifyMushroom('${m.id}', 'poisonous')"
+                  ${isAnswered ? 'disabled' : ''}>
+            ✗ Ядовитый
+          </button>
+        </div>
+        
+        ${isAnswered ? `
+          <div class="feedback show ${isCorrect ? 'success' : 'error'}" style="margin-top: 15px;">
+            <strong>${isCorrect ? '✓ ВЕРНО' : '✗ НЕВЕРНО'}</strong>
+            ${isCorrect ? 
+              `Это действительно ${m.type === 'edible' ? 'съедобный' : 'ядовитый'} гриб — <strong>${m.name}</strong>.` :
+              `Это <strong>${m.name}</strong> — ${m.type === 'edible' ? 'съедобный' : 'ядовитый'} гриб.`
+            }
+          </div>
+        ` : ''}
+      </div>
+    `;
+  });
+  
+  content += `</div>`;
+  
+  const allIdentified = inBasket.every(m => gameState.identifiedMushrooms[m.id] !== undefined);
+  
+  if (allIdentified) {
+    const correctCount = inBasket.filter(m => gameState.identifiedMushrooms[m.id] === m.type).length;
+    content += `
+      <div style="margin-top: 25px; padding: 20px; background: var(--paper-dark); border-radius: 4px; text-align: center;">
+        <h3 style="font-family: 'Libre Baskerville', serif; margin-bottom: 10px;">
+          Результат анализа
+        </h3>
+        <p style="font-size: 18px; font-weight: 700; color: ${correctCount === inBasket.length ? 'var(--stamp-green)' : 'var(--danger)'};">
+          Правильно определено: ${correctCount} из ${inBasket.length}
+        </p>
+        <p style="margin-top: 10px; font-size: 14px; color: var(--ink-soft);">
+          ${correctCount === inBasket.length ? 
+            'Отлично! Вы определили все грибы в корзине.' :
+            'Попробуйте ещё раз, если уверены в своих знаниях.'}
+        </p>
+      </div>
+    `;
+  }
+  
+  openModal('🔬 Анализ грибов в корзине', content);
+}
+
+function identifyMushroom(mushroomId, type) {
+  gameState.identifiedMushrooms[mushroomId] = type;
+  
+  const mushroom = mushrooms.find(m => m.id === mushroomId);
+  const isCorrect = type === mushroom.type;
+  
+  if (isCorrect) {
+    gameState.discoveredClues.add(`identified_${mushroomId}`);
+    if (mushroom.type === 'poisonous') {
+      showNotification('ЯДОВИТЫЙ ГРИБ', `Вы обнаружили: ${mushroom.name}`, 'danger');
+    } else {
+      showNotification('СЪЕДОБНЫЙ ГРИБ', `Вы определили: ${mushroom.name}`);
+    }
+  }
+  
+  openAnalysis();
+}
+
+function openFinalReport() {
+  markAsStudied('finalReport');
+  
+  const poisonous = mushrooms.filter(m => m.type === 'poisonous' && m.inBasket);
+  const mistakes = children.filter(c => c.mistake);
+  
+  let content = `
+    <p style="margin-bottom: 20px; line-height: 1.7;">
+      <strong>Итоговый отчёт по делу №7</strong><br>
+      Все собранные улики в одном месте.
+    </p>
+    
+    <div style="background: #e8c8c8; padding: 20px; border-radius: 4px; margin-bottom: 20px; border-left: 4px solid var(--stamp-red);">
+      <h3 style="font-family: 'Libre Baskerville', serif; color: var(--danger); margin-bottom: 15px;">
+        ☠️ Ядовитые грибы в корзине
+      </h3>
+      <ul style="line-height: 1.8; padding-left: 20px;">
+        ${poisonous.map(m => `<li><strong>${m.name}</strong> — собран: ${m.collectedBy}</li>`).join('')}
+      </ul>
+    </div>
+    
+    <div style="background: #d4e8c8; padding: 20px; border-radius: 4px; margin-bottom: 20px; border-left: 4px solid var(--stamp-green);">
+      <h3 style="font-family: 'Libre Baskerville', serif; color: var(--forest-dark); margin-bottom: 15px;">
+        ✓ Ошибки при сборе
+      </h3>
+      <ul style="line-height: 1.8; padding-left: 20px;">
+        ${mistakes.map(c => `<li><strong>${c.name}:</strong> ${c.mistake}</li>`).join('')}
+      </ul>
+    </div>
+    
+    <div style="background: var(--paper-dark); padding: 20px; border-radius: 4px; margin-bottom: 20px;">
+      <h3 style="font-family: 'Libre Baskerville', serif; margin-bottom: 15px;">
+        📊 Статистика
+      </h3>
+      <p><strong>Всего грибов в корзине:</strong> ${mushrooms.filter(m => m.inBasket).length}</p>
+      <p><strong>Съедобных:</strong> ${mushrooms.filter(m => m.type === 'edible' && m.inBasket).length}</p>
+      <p><strong>Ядовитых:</strong> ${poisonous.length}</p>
+      <p><strong>Допустили ошибки:</strong> ${mistakes.length} из ${children.length} детей</p>
+      <p><strong>Пострадали:</strong> ${medicalReport.affected.length} человека</p>
+    </div>
+    
+    <div style="text-align: center; margin-top: 25px;">
+      <button class="btn btn-gold btn-block" onclick="openHypothesis()">
+        📝 Выдвинуть окончательную версию
+      </button>
+    </div>
+  `;
+  
+  openModal('📋 Итоговый отчёт', content);
+}
+
+function openHypothesis() {
+  if (gameState.finished) {
+    showFinalScreen();
+    return;
+  }
+  
+  const poisonous = mushrooms.filter(m => m.type === 'poisonous' && m.inBasket);
+  const mistakes = children.filter(c => c.mistake);
+  
+  let content = `
+    <div class="hypothesis-form">
+      <h3>📝 ВЫДВИНУТЬ ВЕРСИЮ</h3>
+      <p style="text-align: center; margin-bottom: 25px; color: var(--ink-soft);">
+        На основе собранных улик определите причину отравления
+      </p>
+      
+      <div class="form-group">
+        <label class="form-label">КТО ДОПУСТИЛ ОШИБКУ ПРИ СБОРЕ ГРИБОВ?</label>
+        <select class="form-select" id="hypothesisWho">
+          <option value="">-- Выберите --</option>
+          ${children.map(c => `<option value="${c.id}">${c.name}</option>`).join('')}
+          <option value="multiple">Несколько человек</option>
+          <option value="none">Никто не ошибся</option>
+        </select>
+      </div>
+      
+      <div class="form-group">
+        <label class="form-label">КАКИЕ ЯДОВИТЫЕ ГРИБЫ ПОПАЛИ В КОРИЗИНУ?</label>
+        <div class="evidence-list" id="evidenceList">
+          ${poisonous.map(m => `
+            <div class="evidence-item" data-id="${m.id}" onclick="toggleEvidence('${m.id}')">
+              <div class="evidence-checkbox"></div>
+              <div>
+                <strong>${m.name}</strong><br>
+                <span style="font-size: 12px;">Собран: ${m.collectedBy}</span>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label class="form-label">ГЛАВНАЯ ПРИЧИНА ОШИБКИ:</label>
+        <select class="form-select" id="hypothesisReason">
+          <option value="">-- Выберите --</option>
+          <option value="ignorance">Незнание признаков грибов-двойников</option>
+          <option value="rules">Нарушение правил сбора грибов</option>
+          <option value="carelessness">Невнимательность при сборе</option>
+          <option value="accident">Случайность</option>
+        </select>
+      </div>
+      
+      <button class="btn btn-danger btn-block" onclick="checkHypothesis()">
+        🔍 Проверить версию
+      </button>
+      
+      <div class="feedback" id="hypothesisFeedback"></div>
+    </div>
+    
+    <div style="margin-top: 20px; padding: 15px; background: var(--paper-dark); border-radius: 4px; font-size: 13px; color: var(--ink-soft);">
+      <strong>💡 Подсказка:</strong> Внимательно изучите показания детей, медицинское заключение и результаты анализа грибов. 
+      Правильная версия должна объяснять все улики.
+    </div>
+  `;
+  
+  openModal('📝 Выдвижение версии', content);
+}
+
+function toggleEvidence(id) {
+  const item = document.querySelector(`.evidence-item[data-id="${id}"]`);
+  item.classList.toggle('selected');
+}
+
+function checkHypothesis() {
+  const who = document.getElementById('hypothesisWho').value;
+  const reason = document.getElementById('hypothesisReason').value;
+  const selectedEvidence = Array.from(document.querySelectorAll('.evidence-item.selected')).map(el => el.dataset.id);
+  const feedback = document.getElementById('hypothesisFeedback');
+  
+  gameState.hypothesisAttempts++;
+  
+  // Правильный ответ
+  const correctWho = 'multiple'; // Витя, Катя и Дима
+  const correctPoisonous = ['bile', 'falseHoney', 'pale'];
+  const correctReason = 'ignorance';
+  
+  const isWhoCorrect = who === correctWho;
+  const isEvidenceCorrect = selectedEvidence.length === correctPoisonous.length && 
+                            selectedEvidence.every(id => correctPoisonous.includes(id));
+  const isReasonCorrect = reason === correctReason;
+  
+  if (isWhoCorrect && isEvidenceCorrect && isReasonCorrect) {
+    feedback.className = 'feedback show success';
+    feedback.innerHTML = `
+      <strong>✓ ДЕЛО РАСКРЫТО!</strong>
+      Ваша версия полностью верна!<br><br>
+      Переходим к финальному заключению...
+    `;
+    
+    setTimeout(() => {
+      gameState.finished = true;
+      closeModal();
+      showFinalScreen();
+    }, 2000);
+  } else {
+    let errors = [];
+    if (!isWhoCorrect) errors.push('Неверно определён виновник');
+    if (!isEvidenceCorrect) errors.push('Неверно определены ядовитые грибы');
+    if (!isReasonCorrect) errors.push('Неверно определена причина');
+    
+    feedback.className = 'feedback show error';
+    feedback.innerHTML = `
+      <strong>✗ ВЕРСИЯ НЕ СХОДИТСЯ</strong>
+      В вашей версии есть противоречия:<br>
+      <ul style="margin-top: 10px; padding-left: 20px; line-height: 1.6;">
+        ${errors.map(e => `<li>${e}</li>`).join('')}
+      </ul>
+      <br>
+      <em>Попытка №${gameState.hypothesisAttempts}. Продолжите расследование.</em>
+    `;
+    
+    showNotification('ВЕРСИЯ НЕВЕРНА', 'Продолжите изучение улик', 'danger');
+  }
+}
+
+function showFinalScreen() {
+  const poisonous = mushrooms.filter(m => m.type === 'poisonous' && m.inBasket);
+  const mistakes = children.filter(c => c.mistake);
+  
+  let content = `
+    <div class="final-screen">
+      <div class="final-stamp">ДЕЛО РАСКРЫТО</div>
+      
+      <h2 class="final-title">Отравление в лагере «Лесная поляна»</h2>
+      
+      <div class="reconstruction">
+        <h3>🔍 Реконструкция событий</h3>
+        
+        <div class="reconstruction-item">
+          <strong>Что произошло:</strong> Во время похода в лес юные натуралисты собирали грибы для ужина. 
+          Трое из них — Витя, Катя и Дима — не смогли правильно отличить съедобные грибы от их ядовитых двойников.
+        </div>
+        
+        <div class="reconstruction-item">
+          <strong>Кто стал причиной:</strong> Витя, Катя и Дима допустили ошибки при сборе грибов.
+        </div>
+        
+        <div class="reconstruction-item">
+          <strong>Как это произошло:</strong>
+          <ul style="margin-top: 10px; padding-left: 20px; line-height: 1.8;">
+            <li><strong>Витя</strong> принял желчный гриб за белый (не заметил розоватую мякоть и тёмную сеточку на ножке)</li>
+            <li><strong>Катя</strong> взяла ложный опёнок вместо настоящего (не обратила внимание на тёмную шляпку снизу и отсутствие кольца)</li>
+            <li><strong>Дима</strong> собрал бледную поганку, приняв её за шампиньон (не заметил мешочек внизу ножки)</li>
+          </ul>
+        </div>
+        
+        <div class="reconstruction-item">
+          <strong>Почему:</strong> Ребята не знали или не применяли знания об отличительных признаках грибов-двойников. 
+          Они нарушили правило №7: «Если сомневаешься — не бери гриб!»
+        </div>
+        
+        <div class="reconstruction-item">
+          <strong>Какие улики это доказали:</strong>
+          <ul style="margin-top: 10px; padding-left: 20px; line-height: 1.8;">
+            <li>Признаки грибов в корзине (розоватая мякоть, тёмная сеточка, мешочек на ножке)</li>
+            <li>Показания детей, в которых они сами описали свои сомнения</li>
+            <li>Медицинское заключение о симптомах отравления</li>
+            <li>Тот факт, что Маша не пострадала — она знала признаки груздей и не ошиблась</li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="skills-section">
+        <h3>🎓 Что помогло раскрыть дело?</h3>
+        <ul class="skills-list">
+          <li>Знание признаков съедобных грибов и их ядовитых двойников</li>
+          <li>Умение сравнивать грибы по характерным признакам (шляпка, ножка, мякоть)</li>
+          <li>Знание правил безопасного сбора грибов</li>
+          <li>Внимательный анализ показаний и улик</li>
+          <li>Понимание, что бледная поганка — смертельно ядовитый гриб</li>
+        </ul>
+      </div>
+      
+      <div style="background: var(--paper-dark); padding: 20px; border-radius: 4px; margin: 25px 0; text-align: left;">
+        <h3 style="font-family: 'Libre Baskerville', serif; color: var(--forest-dark); margin-bottom: 15px;">
+          💡 Важные выводы
+        </h3>
+        <ul style="line-height: 1.8; padding-left: 20px;">
+          <li>Грибы-двойники очень похожи на съедобные, но имеют характерные отличия</li>
+          <li>Бледная поганка — один из самых ядовитых грибов, её нельзя трогать!</li>
+          <li>Если сомневаешься в грибе — лучше не брать его</li>
+          <li>Собирать грибы можно только со взрослыми, которые хорошо знают грибы</li>
+          <li>Знания о грибах помогают избежать опасных ошибок</li>
+        </ul>
+      </div>
+      
+      <button class="btn btn-block" onclick="restartGame()" style="margin-top: 20px;">
+        🔄 Начать расследование заново
+      </button>
+    </div>
+  `;
+  
+  openModal('🏆 Финал', content);
+}
+
+function restartGame() {
+  gameState.started = false;
+  gameState.examinedMaterials.clear();
+  gameState.discoveredClues.clear();
+  gameState.interviewedChildren.clear();
+  gameState.identifiedMushrooms = {};
+  gameState.testimonyStatus = {};
+  gameState.hypothesisAttempts = 0;
+  gameState.currentTask = null;
+  gameState.completedTasks.clear();
+  gameState.finished = false;
+  
+  closeModal();
+  document.getElementById('investigationScreen').classList.remove('active');
+  document.getElementById('startScreen').style.display = 'flex';
+}
+
+// Закрытие модального окна по клику на overlay
+document.getElementById('modalOverlay').addEventListener('click', (e) => {
+  if (e.target.id === 'modalOverlay') {
+    closeModal();
+  }
+});
+
+// Закрытие по Escape
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    closeModal();
+  }
+});
+</script>
+</body>
+</html>
